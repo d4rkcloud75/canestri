@@ -936,10 +936,21 @@ function canestri_video_refresh() {
 			continue;
 		}
 		$img = '';
-		if ( is_readable( $theme . $id . '.webp' ) ) {
-			$img = '';
-		} elseif ( is_readable( $dir . $id . '.webp' ) || canestri_video_thumb( $id, $short, $dir . $id . '.webp' ) ) {
-			$img = $url . $id . '.webp';
+		if ( ! is_readable( $theme . $id . '.webp' ) ) {
+			/* il server può salvare in JPG se non gestisce WebP: si usa il file che esiste davvero */
+			$file = '';
+			foreach ( array( 'webp', 'jpg', 'jpeg', 'png' ) as $ext ) {
+				if ( is_readable( $dir . $id . '.' . $ext ) ) {
+					$file = $id . '.' . $ext;
+					break;
+				}
+			}
+			if ( ! $file ) {
+				$file = canestri_video_thumb( $id, $short, $dir . $id );
+			}
+			if ( $file ) {
+				$img = $url . $file;
+			}
 		}
 		$items[] = array( 'id' => $id, 'short' => $short, 'title' => (string) $e->title, 'published' => (string) $e->published, 'img' => $img );
 	}
@@ -975,17 +986,18 @@ function canestri_video_thumb( $id, $short, $dest ) {
 				}
 				$ed->resize( $short ? 360 : 640, $short ? 640 : 360, true );
 				$ed->set_quality( 72 );
-				$saved = $ed->save( $dest, 'image/webp' );
+				$webp  = wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) );
+				$saved = $ed->save( $dest . ( $webp ? '.webp' : '.jpg' ), $webp ? 'image/webp' : 'image/jpeg' );
 				wp_delete_file( $tmp );
-				if ( ! is_wp_error( $saved ) ) {
-					return true;
+				if ( ! is_wp_error( $saved ) && ! empty( $saved['path'] ) ) {
+					return basename( $saved['path'] );
 				}
 				continue;
 			}
 		}
 		wp_delete_file( $tmp );
 	}
-	return false;
+	return '';
 }
 add_action( 'canestri_video_refresh', 'canestri_video_refresh' );
 add_action(
