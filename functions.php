@@ -883,7 +883,9 @@ function canestri_video_auto( $f ) {
 	$title = preg_replace( '/#\S+/u', '', $raw );
 	$title = preg_replace( '/\b(info|tel|whatsapp)\s*[:.]?\s*\+?[\d\s]{6,}/iu', '', $title );
 	$title = trim( preg_replace( '/\s+/u', ' ', $title ), " -|:" );
-	if ( '' === $title || preg_match( '/^\d{1,2}\s+\p{L}+\s+\d{4}$/u', $title ) ) {
+	/* titoli fatti solo di parole chiave (tutto minuscolo, molte parole, nessuna punteggiatura): si usa un'etichetta */
+	$keywords_only = '' !== $title && ! preg_match( '/[\p{Lu}.,:;!?]/u', $title ) && count( preg_split( '/\s+/u', $title ) ) >= 5;
+	if ( '' === $title || $keywords_only || preg_match( '/^\d{1,2}\s+\p{L}+\s+\d{4}$/u', $title ) ) {
 		$title = 'Nuovo video';
 	} elseif ( function_exists( 'mb_strtolower' ) && mb_strtoupper( $title ) === $title ) {
 		$title = mb_strtoupper( mb_substr( $title, 0, 1 ) ) . mb_strtolower( mb_substr( $title, 1 ) );
@@ -892,11 +894,13 @@ function canestri_video_auto( $f ) {
 	$v     = array( 'id' => $f['id'], 'titolo' => $title, 'tipo' => 'Novità', 'link' => '/contact/', 'testo_link' => 'Chiedi un preventivo', 'img' => isset( $f['img'] ) ? $f['img'] : '' );
 	if ( preg_match( '/limobus|limo bus|discobus|disco bus|funnybus|party bus/', $words ) ) {
 		$v = array_merge( $v, array( 'tipo' => 'Limo e Limobus', 'link' => '/prodotto/disco-bus-15-20-posti/', 'testo_link' => 'Scopri il limobus' ) );
+	} elseif ( preg_match( '/ferrari|lamborghini|supercar|porsche|maserati/', $words ) && ! preg_match( '/limousine|limobus|hummer/', $words ) ) {
+		$v = array_merge( $v, array( 'tipo' => 'Sportcar', 'link' => '/product-category/auto-a-noleggio-in-tutta-europa/sportcar/', 'testo_link' => 'Scopri le sportcar' ) );
 	} elseif ( preg_match( '/limousine|hummer|stretch/', $words ) ) {
 		$v = array_merge( $v, array( 'tipo' => 'Limo e Limobus', 'link' => '/noleggio-limousine-addio-celibato-nubilato-18-anni-compleanni-roma/', 'testo_link' => 'Scopri le limousine' ) );
 	}
 	if ( 'Nuovo video' === $title ) {
-		foreach ( array( 'hummer' => 'Hummer Limousine', 'chrysler' => 'Chrysler Limousine', 'lincoln' => 'Lincoln Limousine', 'jaguar' => 'Jaguar Limousine', 'discobus' => 'Disco bus a Roma', 'disco bus' => 'Disco bus a Roma', 'limobus' => 'Limobus a Roma', 'limousine' => 'Limousine a Roma', 'matrimon' => 'Auto per matrimonio', 'sposi' => 'Auto per matrimonio' ) as $k => $label ) {
+		foreach ( array( 'ferrari' => 'Supercar a noleggio a Roma', 'lamborghini' => 'Supercar a noleggio a Roma', 'hummer' => 'Hummer Limousine', 'chrysler' => 'Chrysler Limousine', 'lincoln' => 'Lincoln Limousine', 'jaguar' => 'Jaguar Limousine', 'discobus' => 'Disco bus a Roma', 'disco bus' => 'Disco bus a Roma', 'limobus' => 'Limobus a Roma', 'limousine' => 'Limousine a Roma', 'matrimon' => 'Auto per matrimonio', 'sposi' => 'Auto per matrimonio' ) as $k => $label ) {
 			if ( false !== strpos( $words, $k ) ) {
 				$v['titolo'] = $label;
 				break;
