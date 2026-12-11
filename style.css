@@ -4,7 +4,7 @@ Theme URI: https://canestriautonoleggi.com/
 Author: Carmelo Brischetto
 Description: Tema figlio a blocchi di Twenty Twenty-Five per Canestri Autonoleggi.
 Template: twentytwentyfive
-Version: 0.20.1
+Version: 0.20.2
 Requires at least: 6.7
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -580,3 +580,8 @@ main.canestri-faq-page{max-width:1100px;margin:32px auto 72px!important;padding:
 @media (max-width:782px){[id]{scroll-margin-top:118px}.admin-bar [id]{scroll-margin-top:164px}}
 /* 0.19.7: descrizione della scheda larga come la parte sopra (anche se il template è salvato nel database) */
 .canestri-product .canestri-product-desc>*{max-width:1200px!important}
+/* 0.20.2: pagine città, titolo e testo allineati alla colonna di 1200 px come il resto della pagina */
+.canestri-citta .canestri-section>.canestri-limo-h1,.canestri-citta .canestri-section>.wp-block-post-content{max-width:1200px!important;width:100%;margin-left:auto!important;margin-right:auto!important;text-align:left}
+.canestri-citta .wp-block-post-content>*{max-width:100%!important;margin-left:0!important;margin-right:0!important}
+.canestri-citta .wp-block-post-content figure img{border-radius:6px}
+.canestri-citta .wp-block-post-content h2{font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:900;text-transform:uppercase;color:var(--wp--preset--color--accent-2);margin-top:32px}
