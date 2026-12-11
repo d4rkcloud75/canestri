@@ -1030,3 +1030,40 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * Aggiornamento del tema da remoto: POST /wp-json/canestri/v1/aggiorna-tema.
+ * Solo per utenti che possono aggiornare i temi (autenticati, es. con password per applicazioni).
+ * Richiama internamente l'endpoint di Git Updater con la sua chiave, che così non esce mai dal sito.
+ */
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'canestri/v1',
+			'/aggiorna-tema',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => function () {
+					return current_user_can( 'update_themes' );
+				},
+				'callback'            => function () {
+					$key = get_site_option( 'git_updater_api_key' );
+					if ( ! $key ) {
+						return new WP_Error( 'canestri_no_key', 'Chiave di Git Updater non trovata.', array( 'status' => 500 ) );
+					}
+					$req = new WP_REST_Request( 'GET', '/git-updater/v1/update' );
+					$req->set_query_params( array( 'key' => $key, 'theme' => get_stylesheet() ) );
+					$res = rest_do_request( $req );
+					return rest_ensure_response(
+						array(
+							'stato'     => $res->get_status(),
+							'risposta'  => $res->get_data(),
+							'versione_prima' => wp_get_theme()->get( 'Version' ),
+						)
+					);
+				},
+			)
+		);
+	}
+);
