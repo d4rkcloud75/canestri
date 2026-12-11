@@ -277,6 +277,13 @@
    "postTypes": [
     "page"
    ]
+  },
+		{
+   "name": "page-citta",
+   "title": "Pagina città",
+   "postTypes": [
+    "page"
+   ]
   }
  ]
 }

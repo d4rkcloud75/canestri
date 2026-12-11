@@ -214,7 +214,7 @@ function canestri_slug_template() {
 }
 
 function canestri_page_has_form() {
-	if ( is_page( 'contact' ) || is_front_page() ) {
+	if ( is_page( 'contact' ) || is_front_page() || ( is_page() && 'page-citta' === get_page_template_slug( get_queried_object_id() ) ) ) {
 		return true;
 	}
 	$tpl = canestri_slug_template();
