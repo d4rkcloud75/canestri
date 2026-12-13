@@ -37,3 +37,29 @@
 	html.cn-filtri-ready .cn-filtri-panel.is-open { display: block; }
 	.cn-filtri-panel.is-open.is-fixed { position: fixed; left: 0; right: 0; z-index: 84; background: #fff; padding: 4px 16px 16px; max-height: calc(100vh - 260px); overflow-y: auto; box-shadow: 0 12px 24px rgba(0, 0, 0, .12); }
 }
+
+/* 0.20.3: modulo preventivo dello shop (Contact Form 7 n.6, wrapper .cn-preventivo) */
+.wpcf7 .hidden-fields-container { border: 0; padding: 0; margin: 0; }
+.elementor-widget-wrap:has(.cn-preventivo):not(:has(.elementor-widget-wrap .cn-preventivo)) { background: #fafafa; border: 1px solid #eee; border-radius: 10px; padding: 28px !important; }
+.elementor-widget-wrap:has(.cn-preventivo):not(:has(.elementor-widget-wrap .cn-preventivo)) .elementor-heading-title { margin-bottom: 4px; }
+.cn-preventivo .cn-cf-sub { font-size: 14px; margin: 0 0 20px; }
+.cn-preventivo br { display: none; }
+.cn-preventivo p { margin: 0; }
+.cn-preventivo .canestri-cf-grid { gap: 0 18px; }
+.cn-preventivo label { display: block; margin: 0 0 16px; font: 700 13.6px Lato, sans-serif; color: #444; }
+.cn-preventivo .cn-opt { font-weight: 400; color: #999; }
+.cn-preventivo .wpcf7-form-control-wrap { display: block; margin-top: 6px; }
+.cn-preventivo input:not([type=checkbox]):not([type=submit]), .cn-preventivo select, .cn-preventivo textarea { box-sizing: border-box; width: 100%; max-width: none; font: 13.6px Lato, sans-serif; color: #444; background-color: #fff; border: 1px solid #d9d9d9; border-radius: 6px; padding: 12px 14px; }
+.cn-preventivo select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23444' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 38px; }
+.cn-preventivo textarea { height: 110px; resize: vertical; }
+.cn-preventivo input::placeholder, .cn-preventivo textarea::placeholder { color: #a0a0a0; }
+.cn-preventivo input:focus, .cn-preventivo select:focus, .cn-preventivo textarea:focus { outline: 2px solid #1e73be; outline-offset: 1px; }
+.cn-preventivo .wpcf7-acceptance { display: block; font-size: 13.6px; margin: 2px 0 18px; }
+.cn-preventivo .wpcf7-acceptance label { font-weight: 400; margin: 0; }
+.cn-preventivo .wpcf7-acceptance input { margin: 0 8px 0 0; }
+.cn-preventivo .wpcf7-submit { width: 100%; font: 500 16px Poppins, sans-serif; color: #fff; background: #e2382f !important; border: 0; border-radius: 6px; padding: 15px 16px; cursor: pointer; }
+.cn-preventivo .wpcf7-submit:hover, .cn-preventivo .wpcf7-submit:focus-visible { background: #c42d25 !important; }
+.cn-preventivo .wpcf7-spinner { display: block; margin: 10px auto 0; }
+.cn-preventivo .cn-cf-note { font-size: 12.5px; text-align: center; color: #888; margin-top: 10px; }
+.cn-preventivo .cn-cf-note a { color: inherit; }
+@media (max-width: 600px) { .elementor-widget-wrap:has(.cn-preventivo):not(:has(.elementor-widget-wrap .cn-preventivo)) { padding: 20px 16px !important; } }
