@@ -4,7 +4,7 @@ Theme URI: https://canestriautonoleggi.com/
 Author: Carmelo Brischetto
 Description: Tema figlio a blocchi di Twenty Twenty-Five per Canestri Autonoleggi.
 Template: twentytwentyfive
-Version: 0.23.1
+Version: 0.23.2
 Requires at least: 6.7
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -599,6 +599,8 @@ main.canestri-faq-page{max-width:1100px;margin:32px auto 72px!important;padding:
 /*@product*/
 /* 0.23.0: galleria della scheda auto, frecce sulla foto grande e miniature in una striscia scorrevole */
 .woocommerce-product-gallery{position:relative}
+/* 0.23.2: foto grande sempre 4:3, ritagliata al centro, così l'altezza non cambia tra una foto e l'altra */
+.woocommerce-product-gallery__image>a>img,.woocommerce-product-gallery__image>img{width:100%!important;height:auto!important;aspect-ratio:4/3;object-fit:cover}
 .woocommerce-product-gallery .flex-control-thumbs{display:flex!important;gap:8px;margin:8px 0 0!important;padding:0 0 6px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .woocommerce-product-gallery .flex-control-thumbs li{flex:0 0 calc((100% - 32px)/4.5)!important;width:auto!important;margin:0!important;float:none!important;scroll-snap-align:start;list-style:none}
 .woocommerce-product-gallery .flex-control-thumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;opacity:.55;cursor:pointer;transition:opacity .2s}
