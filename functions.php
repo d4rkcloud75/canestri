@@ -1101,8 +1101,8 @@ add_action(
 	var g = document.querySelector('.woocommerce-product-gallery');
 	if (!g) { return; }
 	function height() {
-		var vp = g.querySelector('.flex-viewport');
-		var h = vp ? vp.offsetHeight + 'px' : '';
+		var img = g.querySelector('.flex-active-slide img') || g.querySelector('.woocommerce-product-gallery__image img');
+		var h = img && img.offsetHeight ? img.offsetHeight + 'px' : '';
 		if (h && g.style.getPropertyValue('--cn-main-h') !== h) { g.style.setProperty('--cn-main-h', h); }
 	}
 	function sync() {
@@ -1114,8 +1114,8 @@ add_action(
 			strip.scrollTo({ left: li.offsetLeft - (strip.clientWidth - li.offsetWidth) / 2, behavior: 'smooth' });
 		}
 	}
-	// Solo i cambi di classe: lo stile di g lo cambia height() e non deve riattivare l'osservatore.
-	new MutationObserver(sync).observe(g, { subtree: true, attributes: true, attributeFilter: ['class'] });
+	// height() riscrive lo stile solo se l'altezza cambia, quindi l'osservatore non entra in ciclo.
+	new MutationObserver(sync).observe(g, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
 	window.addEventListener('load', height);
 	window.addEventListener('resize', sync);
 })();
