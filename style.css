@@ -4,7 +4,7 @@ Theme URI: https://canestriautonoleggi.com/
 Author: Carmelo Brischetto
 Description: Tema figlio a blocchi di Twenty Twenty-Five per Canestri Autonoleggi.
 Template: twentytwentyfive
-Version: 0.22.0
+Version: 0.23.0
 Requires at least: 6.7
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -595,3 +595,21 @@ main.canestri-faq-page{max-width:1100px;margin:32px auto 72px!important;padding:
 .canestri-scrolled .canestri-garanzia{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
 @media (max-width:781px){.canestri-garanzia{padding:6px 12px}.canestri-garanzia p{font-size:12.5px}.canestri-garanzia .cg-long{display:none}.canestri-garanzia .cg-short{display:inline}}
 @media (prefers-reduced-motion:reduce){.canestri-garanzia{transition:none}}
+
+/*@product*/
+/* 0.23.0: galleria della scheda auto, frecce sulla foto grande e miniature in una striscia scorrevole */
+.woocommerce-product-gallery{position:relative}
+.woocommerce-product-gallery .flex-control-thumbs{display:flex!important;gap:8px;margin:8px 0 0!important;padding:0 0 6px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.woocommerce-product-gallery .flex-control-thumbs li{flex:0 0 calc((100% - 32px)/4.5)!important;width:auto!important;margin:0!important;float:none!important;scroll-snap-align:start;list-style:none}
+.woocommerce-product-gallery .flex-control-thumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;opacity:.55;cursor:pointer;transition:opacity .2s}
+.woocommerce-product-gallery .flex-control-thumbs img.flex-active,.woocommerce-product-gallery .flex-control-thumbs img:hover{opacity:1}
+.woocommerce-product-gallery .flex-direction-nav{list-style:none;margin:0;padding:0}
+.woocommerce-product-gallery .flex-direction-nav a{position:absolute;top:0;z-index:5;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-top:calc(var(--cn-main-h,300px)/2 - 22px);border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:0;color:#222;text-decoration:none}
+.woocommerce-product-gallery .flex-direction-nav a::before{content:"";width:10px;height:10px;border-left:2px solid currentColor;border-bottom:2px solid currentColor}
+.woocommerce-product-gallery .flex-direction-nav .flex-prev{left:12px}
+.woocommerce-product-gallery .flex-direction-nav .flex-prev::before{transform:translateX(2px) rotate(45deg)}
+.woocommerce-product-gallery .flex-direction-nav .flex-next{right:12px}
+.woocommerce-product-gallery .flex-direction-nav .flex-next::before{transform:translateX(-2px) rotate(-135deg)}
+.woocommerce-product-gallery .flex-direction-nav .flex-disabled{opacity:0;pointer-events:none}
+@media (max-width:781px){.woocommerce-product-gallery .flex-control-thumbs li{flex-basis:calc((100% - 24px)/3.5)!important}.woocommerce-product-gallery .flex-direction-nav a{width:38px;height:38px;margin-top:calc(var(--cn-main-h,240px)/2 - 19px)}}
+/*@end*/

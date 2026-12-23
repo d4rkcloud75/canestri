@@ -1067,3 +1067,60 @@ add_action(
 		);
 	}
 );
+
+/**
+ * 0.23.0: scheda auto, galleria con frecce sulla foto grande; la striscia delle miniature segue la foto attiva.
+ * Nello shop e nelle categorie il pulsante delle auto invita a sceglierla invece di "Leggi tutto".
+ */
+add_filter(
+	'woocommerce_single_product_carousel_options',
+	function ( $options ) {
+		$options['directionNav'] = true;
+		$options['prevText']     = 'Foto precedente';
+		$options['nextText']     = 'Foto successiva';
+		return $options;
+	}
+);
+add_filter(
+	'woocommerce_product_add_to_cart_text',
+	function ( $text, $product ) {
+		return ( $product && ! $product->is_purchasable() ) ? 'Scegli quest’auto' : $text;
+	},
+	10,
+	2
+);
+add_action(
+	'wp_footer',
+	function () {
+		if ( ! is_singular( 'product' ) ) {
+			return;
+		}
+		?>
+<script id="canestri-galleria-js">
+(function () {
+	var g = document.querySelector('.woocommerce-product-gallery');
+	if (!g) { return; }
+	function height() {
+		var vp = g.querySelector('.flex-viewport');
+		var h = vp ? vp.offsetHeight + 'px' : '';
+		if (h && g.style.getPropertyValue('--cn-main-h') !== h) { g.style.setProperty('--cn-main-h', h); }
+	}
+	function sync() {
+		height();
+		var strip = g.querySelector('.flex-control-thumbs');
+		var a = strip && strip.querySelector('img.flex-active');
+		if (a) {
+			var li = a.parentNode;
+			strip.scrollTo({ left: li.offsetLeft - (strip.clientWidth - li.offsetWidth) / 2, behavior: 'smooth' });
+		}
+	}
+	// Solo i cambi di classe: lo stile di g lo cambia height() e non deve riattivare l'osservatore.
+	new MutationObserver(sync).observe(g, { subtree: true, attributes: true, attributeFilter: ['class'] });
+	window.addEventListener('load', height);
+	window.addEventListener('resize', sync);
+})();
+</script>
+		<?php
+	},
+	100
+);
