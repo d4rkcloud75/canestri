@@ -697,7 +697,7 @@ add_action(
  * nel footer: un file esterno verrebbe ritardato da Velox DelayJS fino alla prima interazione.
  */
 function canestri_is_shop_page() {
-	return is_page( 9 ) || is_page( 'shop-anteprima' ) || ( function_exists( 'is_shop' ) && is_shop() );
+	return is_page( 9 ) || ( function_exists( 'is_shop' ) && is_shop() );
 }
 add_action(
 	'wp_enqueue_scripts',
