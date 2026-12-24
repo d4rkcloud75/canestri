@@ -96,3 +96,18 @@
 
 	update();
 })();
+
+// 0.24.0: titoli dei filtri più chiari (i nomi in YITH restano quelli originali).
+(function () {
+	var titoli = { filter_7129_0: 'Tipo di auto', filter_7129_3: 'Marca' };
+	function rinomina() {
+		Object.keys(titoli).forEach(function (id) {
+			var h = document.querySelector('#' + id + ' .filter-title');
+			if (h) { h.textContent = titoli[id]; }
+		});
+		var more = document.querySelector('#filter_7129_3 .show-more');
+		if (more) { more.textContent = '+ Altre marche'; }
+	}
+	rinomina();
+	if (window.jQuery) { window.jQuery(document).on('yith-wcan-ajax-filtered', rinomina); }
+})();

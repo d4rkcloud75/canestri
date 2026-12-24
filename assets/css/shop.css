@@ -98,3 +98,24 @@
 	.cn-preventivo-card { padding: 20px 16px; }
 	.cn-preventivo-card .cn-preventivo-title { font-size: 20px; }
 }
+
+/* 0.24.0: filtri dello shop più puliti, a pulsanti */
+.cn-shop .yith-wcan-filters .filters-container form{display:block}
+.cn-shop #filter_7129_1,.cn-shop #filter_7129_2,.cn-shop #filter_7129_4{display:none!important}
+.cn-shop .yith-wcan-filter{margin:0 0 22px;padding:0 0 20px;border-bottom:1px solid #e8e8e8}
+.cn-shop .yith-wcan-filter .filter-title{margin:0 0 12px;font:700 12px/1.3 Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#888}
+.cn-shop .yith-wcan-filter fieldset{border:0;margin:0;padding:0;min-width:0}
+.cn-shop .yith-wcan-filter legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cn-shop .yith-wcan-filter .filter-items{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.cn-shop .yith-wcan-filter .filter-item{display:block!important;margin:0!important;padding:0!important}
+.cn-shop .yith-wcan-filter .filter-item label{position:relative;display:block;margin:0;cursor:pointer}
+.cn-shop .yith-wcan-filter .filter-item input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.cn-shop .yith-wcan-filter .term-label{display:block;padding:7px 14px;border:1px solid #d6d6d6;border-radius:999px;background:#fff;font:400 14px/1.2 Lato,sans-serif;color:#333!important;text-decoration:none!important;transition:border-color .15s,background .15s}
+.cn-shop .yith-wcan-filter .term-label:hover{border-color:#1a1a1a}
+.cn-shop .yith-wcan-filter .filter-item input:focus-visible+.term-label{outline:2px solid #1e73be;outline-offset:2px}
+.cn-shop .yith-wcan-filter .filter-item.active .term-label,.cn-shop .yith-wcan-filter .filter-item:has(input:checked) .term-label{background:#1a1a1a;border-color:#1a1a1a;color:#fff!important}
+.cn-shop .yith-wcan-filter .filter-item.active .term-label::after,.cn-shop .yith-wcan-filter .filter-item:has(input:checked) .term-label::after{content:" ×";opacity:.7}
+.cn-shop .yith-wcan-filter .show-more{display:inline-block;margin-top:8px;padding:7px 14px;border:1px dashed #bbb;border-radius:999px;font:700 14px/1.2 Lato,sans-serif;color:#1a1a1a;text-decoration:none;cursor:pointer}
+.cn-shop .yith-wcan-filter .show-more:hover{border-color:#1a1a1a}
+.cn-shop .yith-wcan-filters .yith-wcan-reset-filters{display:inline-block;margin:0 0 8px;padding:0;border:0;background:none;font:700 14px Lato,sans-serif;color:#e2382f;text-decoration:underline;cursor:pointer}
+@media (max-width:767px){.cn-shop .yith-wcan-filters{padding-top:16px}}
