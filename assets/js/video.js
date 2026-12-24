@@ -69,17 +69,23 @@
 			var w = cards[0] ? cards[0].getBoundingClientRect().width : 1;
 			return Math.max(1, Math.floor((list.clientWidth + 10) / w));
 		}
-		if (dots) {
-			cards.forEach(function (c, i) {
+		// Un pallino per ogni posizione raggiungibile: con 3 video visibili su 6 le posizioni sono 4, non 6.
+		function positions() { return Math.max(1, cards.length - step() + 1); }
+		function buildDots() {
+			if (!dots || dots.children.length === positions()) { return; }
+			dots.innerHTML = '';
+			for (var k = 0; k < positions(); k++) {
 				var d = document.createElement('button');
 				d.type = 'button';
-				d.setAttribute('aria-label', 'Video ' + (i + 1));
-				d.addEventListener('click', function () { go(i); });
+				d.setAttribute('aria-label', 'Video ' + (k + 1));
+				d.addEventListener('click', go.bind(null, k));
 				dots.appendChild(d);
-			});
+			}
 		}
 		function update() {
-			var max = list.scrollWidth - list.clientWidth - 2, i = current();
+			var max = list.scrollWidth - list.clientWidth - 2;
+			var i = list.scrollLeft >= max ? positions() - 1 : Math.min(current(), positions() - 1);
+			buildDots();
 			if (prev) { prev.disabled = list.scrollLeft <= 2; }
 			if (next) { next.disabled = list.scrollLeft >= max; }
 			if (dots) { Array.prototype.forEach.call(dots.children, function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
